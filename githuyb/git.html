@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awesome Global Venture - Delicious Ice Cream</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* General Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-brown: #4A2C2A; /* Deep Coffee */
+            --secondary-brown: #7A524A; /* Hazelnut */
+            --tertiary-brown: #A37B6F; /* Caramel/Taupe */
+            --lightest-cream: #FDF8F0; /* Vanilla Bean Cream */
+            --accent-gold: #C8A870; /* Muted Gold */
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--primary-brown);
+            background-color: var(--lightest-cream);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-brown);
+            line-height: 1.2;
+            margin-bottom: 0.5em;
+        }
+
+        h1 { font-size: 3.5em; }
+        h2 { font-size: 2.5em; margin-bottom: 1em; text-align: center; }
+        h3 { font-size: 1.8em; }
+
+        p { margin-bottom: 1em; }
+
+        a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--secondary-brown);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-brown-bg {
+            background-color: var(--tertiary-brown);
+            color: var(--lightest-cream); 
+        }
+
+        .section-brown-bg h2, .section-brown-bg h3 {
+            color: var(--lightest-cream);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-gold);
+            color: var(--primary-brown);
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-brown);
+            color: var(--lightest-cream);
+        }
+
+        .section-intro {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px auto;
+            font-size: 1.1em;
+        }
+
+
+        /* Navigation Bar */
+        #navbar {
+            background-color: var(--primary-brown);
+            color: var(--lightest-cream);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        #navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #navbar .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--lightest-cream);
+        }
+
+        #navbar ul {
+            list-style: none;
+            display: flex;
+        }
+
+        #navbar ul li {
+            margin-left: 30px;
+        }
+
+        #navbar ul li a {
+            color: var(--lightest-cream);
+            font-weight: 600;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        #navbar ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            display: block;
+            margin-top: 5px;
+            right: 0;
+            background: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        #navbar ul li a:hover::after {
+            width: 100%;
+            left: 0;
+            background: var(--accent-gold);
+        }
+        #navbar ul li a:hover {
+            color: var(--accent-gold);
+        }
+
+
+        /* Hero Section with Carousel */
+        .hero-section {
+            height: 100vh; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--lightest-cream);
+            position: relative;
+            margin-top: -80px; 
+            padding-top: 80px; 
+            overflow: hidden; /* Important for carousel images */
+        }
+
+        /* Carousel Styles */
+        .carousel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            will-change: opacity; /* Performance optimization */
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(74, 44, 42, 0.6); /* Semi-transparent overlay */
+            z-index: 1; /* Above carousel, below content */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2; /* Ensure content is above overlay */
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            color: var(--lightest-cream);
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            color: var(--lightest-cream);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: var(--lightest-cream);
+            border: none;
+            padding: 15px 10px;
+            cursor: pointer;
+            font-size: 1.5em;
+            z-index: 3; /* Above overlay and content */
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .carousel-control:hover {
+            opacity: 1;
+        }
+
+        .carousel-control.prev {
+            left: 0;
+            border-top-right-radius: 5px;
+            border-bottom-right-radius: 5px;
+        }
+
+        .carousel-control.next {
+            right: 0;
+            border-top-left-radius: 5px;
+            border-bottom-left-radius: 5px;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            display: flex;
+            gap: 10px;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .carousel-dot.active {
+            background-color: var(--accent-gold);
+        }
+
+        /* About Us Section */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap; 
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 2; 
+            min-width: 300px;
+        }
+
+        .about-image {
+            flex: 1; 
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Our Flavors Section */
+        .flavor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .flavor-item {
+            background-color: var(--lightest-cream);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .flavor-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .flavor-item img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover; 
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .flavor-item h3 {
+            color: var(--primary-brown);
+            margin-bottom: 10px;
+        }
+
+        .flavor-item p {
+            color: var(--secondary-brown);
+            font-size: 0.95em;
+        }
+
+        /* Why Choose Us Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .feature-item i {
+            font-size: 3em;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+        }
+
+        .feature-item h3 {
+            color: var(--primary-brown);
+            margin-bottom: 10px;
+        }
+
+        /* Testimonials Section */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testimonial-item {
+            background-color: var(--secondary-brown); 
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            color: var(--lightest-cream);
+            text-align: center;
+            font-style: italic;
+        }
+
+        .testimonial-item p {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            quotes: "“" "”" "‘" "’";
+        }
+
+        .testimonial-item p::before {
+            content: open-quote;
+            font-size: 1.5em;
+            color: var(--accent-gold);
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+
+        .testimonial-item p::after {
+            content: close-quote;
+            font-size: 1.5em;
+            color: var(--accent-gold);
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+
+        .testimonial-item span {
+            display: block;
+            font-weight: bold;
+            color: var(--accent-gold);
+            font-style: normal;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .contact-info, .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info p i {
+            margin-right: 10px;
+            color: var(--accent-gold);
+            font-size: 1.3em;
+        }
+
+        .social-links {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            font-size: 1.8em;
+            color: var(--secondary-brown);
+        }
+
+        .social-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid var(--tertiary-brown);
+            border-radius: 5px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1em;
+            color: var(--primary-brown);
+            background-color: var(--lightest-cream);
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: var(--secondary-brown);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 400px;
+            background-color: var(--tertiary-brown);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--lightest-cream);
+            font-size: 1.5em;
+            margin-top: 40px;
+            border-radius: 8px;
+            overflow: hidden; 
+        }
+        .map-placeholder iframe {
+            width: 100%;
+            height: 100%;
+            border: none; 
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-brown);
+            color: var(--lightest-cream);
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.9em;
+        }
+
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        footer .back-to-top {
+            color: var(--accent-gold);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        footer .back-to-top i {
+            font-size: 1.1em;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8em; }
+            h2 { font-size: 2em; }
+            h3 { font-size: 1.5em; }
+
+            #navbar .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            #navbar ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            #navbar ul li {
+                margin: 0 15px 10px 15px;
+            }
+
+            .hero-content {
+                padding: 0 20px;
+            }
+            .hero-content h1 {
+                font-size: 2.5em;
+            }
+            .hero-content p {
+                font-size: 1.1em;
+            }
+
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .about-image {
+                order: -1; 
+            }
+
+            .flavor-item, .feature-item, .testimonial-item {
+                padding: 20px;
+            }
+            .flavor-item img {
+                height: 180px;
+            }
+
+            .contact-content {
+                flex-direction: column;
+            }
+            .social-links {
+                justify-content: center;
+            }
+
+            footer .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .carousel-control {
+                padding: 10px 5px;
+                font-size: 1.2em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2em; }
+            h2 { font-size: 1.8em; }
+            h3 { font-size: 1.3em; }
+            .section-padding {
+                padding: 60px 0;
+            }
+            .hero-content h1 {
+                font-size: 2em;
+            }
+            .hero-content p {
+                font-size: 1em;
+            }
+            .btn {
+                padding: 10px 20px;
+            }
+
+            .video-container{
+                margin: 10px;
+                height: 500px;
+                width: 90%;
+                padding: 10px;
+                box-shadow: 0 3px 6px grey;
+                justify-self: center;
+                align-items: center;
+            }
+
+        }
+    </style>
+    </head>
+<body>
+
+    <nav id="navbar">
+        <div class="container">
+            <a href="#hero" class="logo">Awesome Global Venture</a>
+            <ul>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#flavors">Our Flavors</a></li>
+                <li><a href="#why-us">Why Choose Us</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Order</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="hero" class="hero-section">
+        <div class="carousel">
+            <div class="carousel-slide active" style="background-image: url('images/Gemini_Generated_Image_vtrkq2vtrkq2vtrk.png');"></div>
+            <div class="carousel-slide" style="background-image: url('images/Gemini_Generated_Image_vtrkq2vtrkq2vtrk\ \(1\).png');"></div>
+            <div class="carousel-slide" style="background-image: url('images/Gemini_Generated_Image_vtrkq2vtrkq2vtrk\ \(2\).png');"></div>
+            <div class="carousel-slide" style="background-image: url('images/Gemini_Generated_Image_vtrkq2vtrkq2vtrk\ \(3\).png');"></div>
+            <div class="carousel-slide active" style="background-image: url('images/Gemini_Generated_Image_ulia0eulia0eulia.png');"></div>
+            <div class="carousel-slide" style="background-image: url('images/ChatGPT\ Image\ Oct\ 16\,\ 2025\,\ 10_28_15\ AM.png');"></div>
+            <div class="carousel-slide" style="background-image: url('images/Gemini_Generated_Image_xl72d4xl72d4xl72.png');"></div>
+            <div class="carousel-slide" style="background-image: url('images/Gemini_Generated_Image_vtrkq2vtrkq2vtrk\ \(3\).png');"></div>
+        </div>
+
+        <div class="hero-content">
+            <h1>Scooping Richness, One Flavor at a Time.</h1>
+            <p>Experience the finest, handcrafted ice cream made with passion and premium ingredients.</p>
+            <a href="#flavors" class="btn">Explore Our Decadent Flavors</a>
+        </div>
+
+        <button class="carousel-control prev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+        <button class="carousel-control next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+        
+        <div class="carousel-dots">
+            <span class="carousel-dot active" data-slide="0"></span>
+            <span class="carousel-dot" data-slide="1"></span>
+            <span class="carousel-dot" data-slide="2"></span>
+            <span class="carousel-dot" data-slide="3"></span>
+        </div>
+    </header>
+
+    <main>
+        
+        <section id="about" class="section-padding">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Our Story: Crafting Pure Delight</h2>
+                        <p>At Awesome Global Venture, our journey began with a simple desire: to create unforgettable ice cream experiences. We believe in the power of pure, natural ingredients, meticulously blended to perfection. Every scoop tells a story of dedication, quality, and a commitment to bringing joy to your palate.</p>
+                        <p>From sourcing the finest cocoa beans to hand-picking fresh fruits, we ensure that every flavor is a testament to our passion. We're more than just an ice cream company; we're a celebration of authentic taste and artisanal craftsmanship.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="images/Gemini_Generated_Image_htrvchhtrvchhtrv.png" alt="Our Team crafting ice cream">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="flavors" class="section-padding section-brown-bg">
+            <div class="container">
+                <h2>Our Decadent Flavors</h2>
+                <p class="section-intro">Indulge in our exquisite selection, handcrafted for the ultimate taste experience.</p>
+
+                <div class="flavor-grid">
+                    <div class="flavor-item">
+                        <img src="images/Gemini_Generated_Image_vtrkq2vtrkq2vtrk (1).png" alt="Dark Chocolate Ice Cream">
+                        <h3>Rich Dark Chocolate</h3>
+                        <p>A deep, intense experience for the true chocolate connoisseur, made with premium cocoa.</p>
+                        <a href="#contact" class="btn">Order Now</a>
+                    </div>
+                    <div class="flavor-item">
+                        <img src="images/Gemini_Generated_Image_vtrkq2vtrkq2vtrk (2).png" alt="Salted Caramel Ice Cream">
+                        <h3>Salted Caramel Swirl</h3>
+                        <p>Sweet and savory perfection, with ribbons of buttery caramel and a hint of sea salt.</p>
+                        <a href="#contact" class="btn">Order Now</a>
+                    </div>
+                    <div class="flavor-item">
+                        <img src="images/Gemini_Generated_Image_vtrkq2vtrkq2vtrk (3).png" alt="Hazelnut Ice Cream">
+                        <h3>Creamy Hazelnut Dream</h3>
+                        <p>Toasted hazelnuts blended into a smooth, luxurious base for a nutty delight.</p>
+                        <a href="#contact" class="btn">Order Now</a>
+                    </div>
+                    <div class="flavor-item">
+                        <img src="images/Gemini_Generated_Image_vtrkq2vtrkq2vtrk.png" alt="Vanilla Bean Ice Cream">
+                        <h3>Madagascar Vanilla Bean</h3>
+                        <p>The classic, elevated. Pure vanilla bean seeds for an aromatic, timeless taste.</p>
+                        <a href="#contact" class="btn">Order Now</a>
+                    </div>
+                    <div class="flavor-item">
+                        <img src="images/Gemini_Generated_Image_vdhjt5vdhjt5vdhj.png" alt="Coffee Ice Cream">
+                        <h3>Espresso Buzz</h3>
+                        <p>A bold and invigorating coffee-infused ice cream, perfect for a pick-me-up.</p>
+                        <a href="#contact" class="btn">Order Now</a>
+                    </div>
+                    <div class="flavor-item">
+                        <img src="images/Gemini_Generated_Image_htrvchhtrvchhtrv.png" alt="Pistachio Ice Cream">
+                        <h3>Artisan Pistachio</h3>
+                        <p>Finely ground pistachios create a delicate, earthy flavor with a vibrant hue.</p>
+                        <a href="#contact" class="btn">Order Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section  id="video">
+           <div class="video-container">
+                <video width="100%" height="500px" controls autoplay muted loop>
+                    <source src="images/How Ice Cream is Made in Factories _ How It's Made.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+        </section>
+
+        <section id="why-us" class="section-padding">
+            <div class="container">
+                <h2>Why Choose Awesome Global Venture?</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-star"></i>
+                        <h3>Premium Ingredients</h3>
+                        <p>We source only the finest, natural ingredients for unparalleled taste and quality.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-hand-sparkles"></i>
+                        <h3>Handcrafted Perfection</h3>
+                        <p>Every batch is made with care and dedication, ensuring a unique artisanal experience.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-leaf"></i>
+                        <h3>Natural & Wholesome</h3>
+                        <p>Free from artificial flavors and preservatives, just pure, wholesome goodness.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-truck"></i>
+                        <h3>Event Catering</h3>
+                        <p>Bring the joy of Awesome Global Venture to your next event with our catering service.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="testimonials" class="section-padding section-brown-bg">
+            <div class="container">
+                <h2>What Our Customers Say</h2>
+                <div class="testimonial-grid">
+                    <div class="testimonial-item">
+                        <p>"Absolutely divine! The Dark Chocolate is a dream come true. You can taste the quality."</p>
+                        <span>— Sarah M.</span>
+                    </div>
+                    <div class="testimonial-item">
+                        <p>"The Salted Caramel Swirl is my new obsession. Perfect balance of sweet and savory!"</p>
+                        <span>— David L.</span>
+                    </div>
+                    <div class="testimonial-item">
+                        <p>"Awesome Global Venture makes the best ice cream I've ever tasted. Highly recommend the Hazelnut!"</p>
+                        <span>— Emily R.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="contact" class="section-padding">
+            <div class="container">
+                <h2>Place Your Order</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Sweet Treat Lane, Uromi, Nigeria</p>
+                        <p><i class="fas fa-phone"></i> +234 801 234 5678</p>
+                        <p><i class="fas fa-envelope"></i> info@awesomeglobalventure.com</p>
+                        <div class="social-links">
+                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <form class="contact-form">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <textarea placeholder="Your Message" rows="5" required></textarea>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+                <div class="map-placeholder">
+                    <iframe src="https://maps.google.com/maps?width=100%25&height=600&hl=en&q=Uromi%20Polytechnic&t=&z=14&ie=UTF8&iwloc=B&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+    <footer>
+        <div class="container">
+            <p>© 2023 Awesome Global Venture. All rights reserved.</p>
+            <a href="#hero" class="back-to-top">Back to Top <i class="fas fa-arrow-up"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Sticky navigation bar logic (can add a 'scrolled' class if desired for styling)
+            const navbar = document.getElementById('navbar');
+            const heroSection = document.getElementById('hero');
+            // Adjust threshold for sticky nav if needed
+            const stickyThreshold = heroSection.offsetHeight - navbar.offsetHeight - 50; 
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > stickyThreshold) {
+                    // navbar.classList.add('scrolled'); // Uncomment to add a class for custom sticky styles
+                } else {
+                    // navbar.classList.remove('scrolled'); // Uncomment to remove the class
+                }
+            });
+
+
+            // --- Carousel Functionality ---
+            const slides = document.querySelectorAll('.carousel-slide');
+            const dotsContainer = document.querySelector('.carousel-dots');
+            const prevBtn = document.querySelector('.carousel-control.prev');
+            const nextBtn = document.querySelector('.carousel-control.next');
+            let currentSlide = 0;
+            let slideInterval;
+
+            // Function to show a specific slide
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    slide.classList.remove('active');
+                    if (i === index) {
+                        slide.classList.add('active');
+                    }
+                });
+                updateDots(index);
+                currentSlide = index;
+            }
+
+            // Function to go to the next slide
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            }
+
+            // Function to go to the previous slide
+            function prevSlide() {
+                currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(currentSlide);
+            }
+
+            // Update dots to reflect current slide
+            function updateDots(index) {
+                dotsContainer.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+                    dot.classList.remove('active');
+                    if (i === index) {
+                        dot.classList.add('active');
+                    }
+                });
+            }
+
+            // Create dots dynamically (optional, but good practice if slides change)
+            // For now, they are hardcoded in HTML as per initial request
+            /*
+            slides.forEach((_, i) => {
+                const dot = document.createElement('span');
+                dot.classList.add('carousel-dot');
+                dot.dataset.slide = i;
+                if (i === 0) dot.classList.add('active');
+                dotsContainer.appendChild(dot);
+                dot.addEventListener('click', () => showSlide(i));
+            });
+            */
+
+            // Event listeners for controls
+            prevBtn.addEventListener('click', prevSlide);
+            nextBtn.addEventListener('click', nextSlide);
+
+            // Event listeners for dots (assuming they are in HTML already)
+            dotsContainer.querySelectorAll('.carousel-dot').forEach(dot => {
+                dot.addEventListener('click', () => {
+                    showSlide(parseInt(dot.dataset.slide));
+                });
+            });
+
+            // Auto-play the carousel
+            function startSlideShow() {
+                slideInterval = setInterval(nextSlide, 5000); // Change slide every 5 seconds
+            }
+
+            // Stop auto-play when hovering over carousel or controls
+            function stopSlideShow() {
+                clearInterval(slideInterval);
+            }
+
+            heroSection.addEventListener('mouseenter', stopSlideShow);
+            heroSection.addEventListener('mouseleave', startSlideShow);
+
+            // Initial display
+            showSlide(currentSlide);
+            startSlideShow();
+        });
+    </script>
+    </body>
+</html>
